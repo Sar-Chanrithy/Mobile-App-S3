@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/theme_provider.dart';
 import '../screens/detail_screen.dart';
 import '../screens/main_screen.dart';
+import '../screens/student_adding_screen.dart';
 
 class MyApp extends ConsumerWidget {
   const MyApp({super.key});
@@ -52,6 +53,11 @@ class MyApp extends ConsumerWidget {
           case "/detail":
             return MaterialPageRoute(
               builder: (context) => const DetailScreen(),
+              settings: settings,
+            );
+          case "/students/add":
+            return MaterialPageRoute(
+              builder: (context) => const StudentAddingScreen(),
               settings: settings,
             );
           default:

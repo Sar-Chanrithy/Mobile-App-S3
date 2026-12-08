@@ -1,8 +1,11 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+
 import 'meal_screen.dart';
 import 'settings_screen.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+import 'student_adding_screen.dart';
+import 'student_screen.dart';
 
 class MainScreen extends ConsumerWidget {
   const MainScreen({super.key});
@@ -12,37 +15,48 @@ class MainScreen extends ConsumerWidget {
     return PersistentTabView(
       tabs: [
         PersistentTabConfig(
+          screen: const StudentScreen(),
+          navigatorConfig: NavigatorConfig(
+            routes: {
+              '/students/add': (context) => const StudentAddingScreen(),
+            },
+          ),
+          item: ItemConfig(
+            icon: const Icon(Icons.person),
+            title: "Students",
+            activeForegroundColor:
+                Theme.of(context).colorScheme.onTertiaryContainer,
+            inactiveForegroundColor:
+                Theme.of(context).colorScheme.onTertiaryContainer,
+          ),
+        ),
+        PersistentTabConfig(
           screen: const MealScreen(),
           item: ItemConfig(
-            icon: const Icon(Icons.home),
-            title: "Home",
-            activeForegroundColor: Theme.of(context).colorScheme.onPrimary,
-            inactiveForegroundColor: Theme.of(context).colorScheme.onPrimary,
-          ), // ItemConfig
-        ), // PersistentTabConfig
-        PersistentTabConfig(
-          screen: Container(color: Colors.blue),
-          item: ItemConfig(
-            icon: const Icon(Icons.message),
-            title: "Messages",
-            activeForegroundColor: Theme.of(context).colorScheme.onPrimary,
-            inactiveForegroundColor: Theme.of(context).colorScheme.onPrimary,
-          ), // ItemConfig
-        ), // PersistentTabConfig
+            icon: const Icon(Icons.shopping_bag),
+            title: "Products",
+            activeForegroundColor:
+                Theme.of(context).colorScheme.onTertiaryContainer,
+            inactiveForegroundColor:
+                Theme.of(context).colorScheme.onTertiaryContainer,
+          ),
+        ),
         PersistentTabConfig(
           screen: const SettingsScreen(),
           item: ItemConfig(
             icon: const Icon(Icons.settings),
             title: "Settings",
-            activeForegroundColor: Theme.of(context).colorScheme.onPrimary,
-            inactiveForegroundColor: Theme.of(context).colorScheme.onPrimary,
-          ), // ItemConfig
-        ), // PersistentTabConfig
+            activeForegroundColor:
+                Theme.of(context).colorScheme.onTertiaryContainer,
+            inactiveForegroundColor:
+                Theme.of(context).colorScheme.onTertiaryContainer,
+          ),
+        ),
       ],
-      navBarBuilder: (navBarConfig) => Style1BottomNavBar(
+      navBarBuilder: (navBarConfig) => Style4BottomNavBar(
         navBarConfig: navBarConfig,
         navBarDecoration: NavBarDecoration(
-          color: Theme.of(context).colorScheme.primary,
+          color: Theme.of(context).colorScheme.tertiaryContainer,
         ),
       ),
     );

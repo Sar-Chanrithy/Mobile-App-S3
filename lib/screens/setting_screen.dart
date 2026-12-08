@@ -21,6 +21,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         foregroundColor: Theme.of(context).colorScheme.onPrimaryContainer,
         backgroundColor: Theme.of(context).colorScheme.primaryContainer,
       ),
+      IconButton(
+        onPressed: () {
+          Navigator.of(context).pushNamed('/student/add');
+        },
+        icon: Icon(Icons.person_add),
+      ),
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
