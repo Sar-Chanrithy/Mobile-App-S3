@@ -9,7 +9,7 @@ class SettingsScreen extends ConsumerStatefulWidget
   ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
 }
 
-class _SettingsScreenState extends ConsumerState<SettingsScreen> {
+class _SettingsScreenState extends ConsumerState<SettingsScreen> 
   @override
   Widget build(BuildContext context) {
     bool dark = ref.watch(themeProvider);
